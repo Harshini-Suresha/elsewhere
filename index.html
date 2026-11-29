@@ -221,7 +221,7 @@ const BASE=[
 {d:'2026-11-29',t:'young sheldon',tag:'i love this',u:'https://en.wikipedia.org/wiki/Young_Sheldon',img:'images/young-sheldon.webp?v=647add2',w:463,h:663},
 {d:'2026-11-29',t:'reputation by taylor swift',tag:'i love this',u:'https://en.wikipedia.org/wiki/Reputation_(album)',img:'images/reputation-taylor-swift.webp',w:1080,h:1080},
 {d:'2026-11-29',t:'Lidl Bourbons',tag:'i love this',img:'images/lidl-bourbons.webp?v=3b348c4',w:452,h:286},
-{d:'2026-11-29',t:'Walkers Sensations',tag:'i love this',img:'images/walkers-sensations.webp?v=fb19b86',w:1426,h:2259},
+{d:'2026-11-29',t:'Walkers Sensations',tag:'i love this',img:'images/walkers-sensations.webp?v=fb19b86',w:1426,h:2259,mh:420},
 {d:'2026-11-29',t:'McVitie’s Jaffa Cakes',tag:'i love this',img:'images/mcvities-jaffa-cakes.webp?v=45f6a26',w:447,h:447},
 {d:'2026-11-29',t:'jahaan tum ho by shrey singhal',k:'song',tag:'i love this',u:'https://www.youtube.com/watch?v=ZL1Y7B8mMeY',img:'images/jahaan-tum-ho.webp?v=647add2',w:640,h:480},
 {d:'2026-10-26',t:'tujhe sochta hoon by kk',k:'song',tag:'i love this',u:'https://duckduckgo.com/?q=tujhe+sochta+hoon+kk+jannat+2',img:'images/tujhe-sochta-hoon-by-kk.webp',w:447,h:447},
@@ -294,7 +294,7 @@ const ft=el('div','foot');ft.append(el('span',null,'logged '+fmt(x.d)));
 const lk=el('button','lk','link');lk.type='button';lk.onclick=async ev=>{ev.stopPropagation();const u=location.origin+location.pathname+'#'+sl(x.t);try{if(navigator.share)await navigator.share({title:x.t,url:u});else{await navigator.clipboard.writeText(u);lk.textContent='copied';setTimeout(()=>lk.textContent='link',1200)}}catch(e){}};ft.append(lk);
 if(x.rid&&sess){const r=el('button','rm','delete');r.type='button';r.onclick=async ev=>{ev.stopPropagation();if(!confirm('delete this entry?'))return;const t=await tok();if(!t)return;try{const q=await fetch(SB_URL+'/rest/v1/entries?id=eq.'+x.rid,{method:'DELETE',headers:hd(t)});if(q.ok){remote=remote.filter(y=>y.rid!==x.rid);render()}}catch(e){}};ft.append(r)}
 ft.append(el('span','sq'));
-if(x.img){const fg=el('img','fig');fg.src=x.img;fg.alt=x.t;fg.loading='lazy';fg.decoding='async';if(x.w){fg.width=x.w;fg.height=x.h}fg.tabIndex=0;fg.onclick=()=>zoom(x.img,x.t);fg.onkeydown=ev=>{if(ev.key==='Enter')zoom(x.img,x.t)};c.append(rule,h,fg,ft)}else c.append(rule,h,bd,ft);
+if(x.img){const fg=el('img','fig');fg.src=x.img;fg.alt=x.t;fg.loading='lazy';fg.decoding='async';if(x.w){fg.width=x.w;fg.height=x.h}if(x.mh){fg.style.width='auto';fg.style.maxWidth='100%';fg.style.maxHeight=x.mh+'px';fg.style.marginLeft='auto';fg.style.marginRight='auto'}fg.tabIndex=0;fg.onclick=()=>zoom(x.img,x.t);fg.onkeydown=ev=>{if(ev.key==='Enter')zoom(x.img,x.t)};c.append(rule,h,fg,ft)}else c.append(rule,h,bd,ft);
 c.onclick=ev=>{if(x.img||ev.target.closest('.rm,.go,.lk')||view==='list')return;const o=c.classList.toggle('open');tb.setAttribute('aria-expanded',String(o))};
 gp.append(c);ro.observe(c)});
 }
